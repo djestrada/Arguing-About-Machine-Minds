@@ -1,5 +1,5 @@
 name: Suggest an argument or source
-description: An argument, response or source the Atlas should include
+description: An argument, response or source the map should include
 labels: [suggestion]
 body:
   - type: input

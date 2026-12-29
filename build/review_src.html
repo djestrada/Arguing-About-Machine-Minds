@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Review Workbook</title>
-<meta name="description" content="A page-by-page reading copy of the Atlas of Machine Minds with a checklist for human reviewers.">
+<title>Review workbook: Arguing About Machine Minds</title>
+<meta name="description" content="A page-by-page reading copy of Arguing About Machine Minds with a checklist for human reviewers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* VOICE work: a referee's reading copy, calm and exact
    IDEA the marked-up proof an editor sends a reviewer: text on the left, the referee's form in the margin
    PICTURE the reading copy itself, with a live tally of checks in the sidebar
-   COLOUR the Atlas's own: white paper, navy ink, green/red/grey stance marks; amber only for "needs change"
+   COLOUR the map's own: white paper, navy ink, green/red/grey stance marks; amber only for "needs change"
    TYPE Archivo for headings, Source Serif 4 for reading, Plex Mono for row IDs
    LAYOUT sidebar of sections with progress; page = content column + checklist margin; stacks on phones */
 :root{color-scheme:light dark;
@@ -126,7 +126,7 @@ pre.md{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);borde
 <body>
 <div class="app">
 <aside>
-  <h1>Atlas review</h1>
+  <h1>Review workbook</h1>
   <div class="sub" id="ver"></div>
   <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="tally" id="tally"></div>
@@ -198,9 +198,9 @@ let saveT = 0;
 const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
 
 // ---------- sections ----------
-const SECS = [["start", "Start here", null], ["overview", "Overview: Q0–Q4", "Atlas"]]
+const SECS = [["start", "Start here", null], ["overview", "Overview: Q0–Q4", "The map"]]
  .concat(D.clusters.map(c => ["c" + c.k, c.name.replace(/^\d+\.\s*/, c.k + ". "), c.k === "1" ? "Clusters" : null]))
- .concat([["families", "Families", "Across the Atlas"], ["guide", "The Guide", null], ["aion", "AI on AI", null], ["whole", "The whole Atlas", null], ["report", "Your report", "Finish"]]);
+ .concat([["families", "Families", "Across the map"], ["guide", "The Guide", null], ["aion", "AI on AI", null], ["whole", "The whole map", null], ["report", "Your report", "Finish"]]);
 const fullKeys = {};   // section -> list of check keys
 const LABEL = {};   // check key -> [where, label]
 const add = (sec, k, where, label) => { (fullKeys[sec] = fullKeys[sec] || []).push(k); LABEL[k] = [where, label]; };
@@ -210,7 +210,7 @@ D.clusters.forEach(c => {
   D.rows.filter(r => r.c === c.k).forEach(r => { ROW.forEach(k => add("c" + c.k, `r:${r.id}:${k[0]}`, r.id + " " + r.sh, k[1])); LABEL[`r:${r.id}:other`] = [r.id + " " + r.sh, "Other notes"]; });
 });
 D.fam.forEach(f => add("families", `f:${f.key}`, "Family " + f.key + " " + f.name, "Members belong together, and the claim is fair"));
-GUIDE.forEach(k => add("guide", `g:${k[0]}`, "Guide", k[1])); AION.forEach(k => add("aion", `a:${k[0]}`, "AI on AI", k[1])); WHOLE.forEach(k => add("whole", `w:${k[0]}`, "Whole Atlas", k[1]));
+GUIDE.forEach(k => add("guide", `g:${k[0]}`, "Guide", k[1])); AION.forEach(k => add("aion", `a:${k[0]}`, "AI on AI", k[1])); WHOLE.forEach(k => add("whole", `w:${k[0]}`, "Whole map", k[1]));
 const ALL = Object.values(fullKeys).flat();
 const ORDER = Object.keys(LABEL);
 const count = keys => { let o = 0, f = 0, q = 0; keys.forEach(k => { const v = S.c[k]?.s; if (v === "ok") o++; else if (v === "fix") f++; else if (v === "q") q++; }); return { o, f, q, n: keys.length }; };
@@ -230,21 +230,21 @@ const chips = ids => (ids || []).map(chip).join("");
 
 // ---------- pages ----------
 const P = {};
-P.start = () => `<div class="pagehead"><h2>Reviewing the Atlas of Machine Minds</h2>
- <p>Everything in the Atlas, set out as reading copy, with a checklist beside each part. Your answers stay in this browser until you export them.</p></div>
+P.start = () => `<div class="pagehead"><h2>Reviewing Arguing About Machine Minds</h2>
+ <p>Everything in the map, set out as reading copy, with a checklist beside each part. Your answers stay in this browser until you export them.</p></div>
  <div class="note-box howto"><ol>
   <li><b>Pick your scope.</b> One cluster in your area is a real help; you do not need to cover everything. Say below what you will review.</li>
   <li><b>Read each part, then mark each check</b> <span class="legend"><span class="l-ok">Verified</span><span class="l-fix">Needs change</span><span class="l-q">Unsure</span></span> For anything not verified, say what is wrong and what it should say, with a source if you can.</li>
-  <li><b>Open the sources.</b> The checks that matter most are whether a summary says what its author argues, and whether each citation and link is right. The Atlas's own verification claims are shown under each row; treat them as claims to test.</li>
-  <li><b>Finish on “Your report”.</b> Copy or download it, and send it as a <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> or by email to the editor. Download a backup there too if you will continue on another device.</li></ol>
+  <li><b>Open the sources.</b> The checks that matter most are whether a summary says what its author argues, and whether each citation and link is right. The map's own verification claims are shown under each row; treat them as claims to test.</li>
+  <li><b>Finish on “Your report”.</b> Copy or download it, and send it as a <a href="https://github.com/djestrada/Arguing-About-Machine-Minds/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> or by email to the editor. Download a backup there too if you will continue on another device.</li></ol>
   <p class="mini">Checks you leave unmarked count as not reviewed, not as approved. Your answers are saved in this browser only; clearing site data deletes them.</p></div>
  <div class="grid2">
   <div><label class="f" for="m-name">Your name</label><input type="text" id="m-name" data-meta="name" value="${esc(S.meta.name)}"></div>
   <div><label class="f" for="m-role">Your field or expertise</label><input type="text" id="m-role" data-meta="role" value="${esc(S.meta.role)}" placeholder="e.g. philosophy of mind, cognitive science"></div>
   <div style="grid-column:1/-1"><label class="f" for="m-scope">What you will review</label><input type="text" id="m-scope" data-meta="scope" value="${esc(S.meta.scope)}" placeholder="e.g. clusters 2 and 6, and the overview"></div></div>
- <p class="mini" style="margin-top:18px">Atlas version reviewed: ${esc(D.version.label)}. <a href="${esc(D.version.site)}" target="_blank" rel="noopener">Open the interactive Atlas</a> to see how this material is presented.</p>`;
+ <p class="mini" style="margin-top:18px">Version reviewed: ${esc(D.version.label)}. <a href="${esc(D.version.site)}" target="_blank" rel="noopener">Open the interactive map</a> to see how this material is presented.</p>`;
 
-P.overview = () => `<div class="pagehead"><h2>Overview: the five questions</h2><p>The Atlas's front page follows these questions in order. Each groups arguments under the answers they give. Check the framing and the placements; the arguments themselves are checked on their cluster pages.</p></div>` +
+P.overview = () => `<div class="pagehead"><h2>Overview: the five questions</h2><p>The map's front page follows these questions in order. Each groups arguments under the answers they give. Check the framing and the placements; the arguments themselves are checked on their cluster pages.</p></div>` +
  D.spine.map(q => {
   let body = `<p>${esc(q.lede)}</p>`;
   if (q.lanes) body += q.lanes.map(l => `<div class="lane"><h4>${esc(l.label)}</h4>${l.note ? `<p class="mini">${esc(l.note)}</p>` : ""}<div>${chips(l.ids)}</div></div>`).join("");
@@ -287,7 +287,7 @@ const rowHTML = r => {
     ${r.resp.length ? `<h4>Responses</h4><ul>${r.resp.map(x => `<li>${linkify(x)}</li>`).join("")}</ul>` : ""}
     ${r.note ? `<h4>Editor's note</h4><p>${linkify(r.note)}</p>` : ""}
     ${rel ? `<h4>Relations</h4><ul>${rel}</ul>` : ""}
-    <div class="claimed"><b>The Atlas claims:</b> ${esc(vs[0] || "")}. Summary: ${esc((vs[1] || "").toLowerCase())}. Access: ${esc((vs[2] || "").toLowerCase())}.${vs[3] ? " Outstanding: " + esc(vs[3]) : ""}</div></div>`;
+    <div class="claimed"><b>The map claims:</b> ${esc(vs[0] || "")}. Summary: ${esc((vs[1] || "").toLowerCase())}. Access: ${esc((vs[2] || "").toLowerCase())}.${vs[3] ? " Outstanding: " + esc(vs[3]) : ""}</div></div>`;
   const extra = `<div class="ck"><div class="lab">Anything else about this row</div><textarea data-n="r:${esc(r.id)}:other" aria-label="Other notes on ${esc(r.id)}">${esc(S.c["r:" + r.id + ":other"]?.n || "")}</textarea></div>
     <div class="row-actions"><button type="button" class="btn small" data-allok="r:${esc(r.id)}:">Mark unmarked checks verified</button></div>`;
   return `<section class="unit" id="r${r.id.replace(".", "-")}" data-row="${esc(r.id)}">${read}${form("Checks for " + r.id, ROW, `r:${r.id}:`, r.id + " " + r.sh, extra)}</section>`;
@@ -306,21 +306,21 @@ P.families = () => `<div class="pagehead"><h2>Families of arguments</h2><p>Famil
  D.fam.map(f => `<section class="unit"><div class="read"><h3><span class="id">${esc(f.key)}</span>${esc(f.name)}</h3><p>${esc(f.claim)}</p><p class="mini">Questions: ${esc(f.q)}</p><div>${chips(f.members)}</div>${f.note ? `<p class="mini" style="margin-top:6px">${esc(f.note)}</p>` : ""}</div>
    <div class="form">${check(`f:${f.key}`, "Members belong together, and the claim is fair", "", "Family " + f.key + " " + f.name)}</div></section>`).join("");
 P.guide = () => { const g = D.guide;
- return `<div class="pagehead"><h2>The Guide</h2><p>The Atlas's page of definitions and reading instructions. Students will rely on these.</p></div>
+ return `<div class="pagehead"><h2>The Guide</h2><p>The map's page of definitions and reading instructions. Students will rely on these.</p></div>
   <section class="unit"><div class="read"><p>${esc(g.intro)}</p><h4>Senses of “mind”</h4><ul>${g.senses.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul><p>${esc(g.senses_note)}</p>
    <h4>The marks</h4><ul>${g.marks.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>
    <h4>Terms</h4><ul>${g.terms.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>
    <h4>Dates and scope</h4><p>${esc(g.dates)}</p><p>${esc(g.scope)}</p><p class="mini">“Reading the Q2 ladder” is shown and checked on the Overview page.</p></div>${form("Guide checks", GUIDE, "g:", "Guide")}</section>`; };
 P.aion = () => `<div class="pagehead"><h2>AI on AI</h2><p>Several AI models, asked separately, say which arguments they find strongest and weakest. The models' opinions are not under review here; how the page presents them is.</p></div>
  <section class="unit"><div class="read"><p>${esc(D.guide.aion_note)}</p>${D.models.map(m => `<h4 style="color:var(--ink)">${esc(m.name)} <span class="mini">(${esc(m.maker)}), collected ${esc(m.collected)}</span></h4><p class="mini">${esc(m.method)}</p>`).join("")}
-  <p class="mini">See the full entries on the <a href="${esc(D.version.site)}" target="_blank" rel="noopener">AI on AI page of the Atlas</a>.</p></div>${form("AI on AI checks", AION, "a:", "AI on AI")}</section>`;
-P.whole = () => `<div class="pagehead"><h2>The whole Atlas</h2><p>Questions only a reader of the whole can answer. Answer the ones your scope allows.</p></div>
- <section class="unit"><div class="read"><p>Think about the Atlas as a course resource: what a student would come away believing, and whether a specialist would recognise the field.</p>
+  <p class="mini">See the full entries on the <a href="${esc(D.version.site)}" target="_blank" rel="noopener">AI on AI page of the map</a>.</p></div>${form("AI on AI checks", AION, "a:", "AI on AI")}</section>`;
+P.whole = () => `<div class="pagehead"><h2>The whole map</h2><p>Questions only a reader of the whole can answer. Answer the ones your scope allows.</p></div>
+ <section class="unit"><div class="read"><p>Think about the map as a course resource: what a student would come away believing, and whether a specialist would recognise the field.</p>
   <label class="f" for="m-top">The most important changes, in order</label><textarea id="m-top" data-meta="top" style="min-height:120px">${esc(S.meta.top)}</textarea>
   <label class="f" for="m-verdict" style="margin-top:12px">Overall</label><select id="m-verdict" data-meta="verdict">${["", "Ready to use as it stands", "Ready after minor fixes", "Needs significant revision", "Not ready"].map(v => `<option${S.meta.verdict === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>
-  <label class="f" for="m-other" style="margin-top:12px">Anything else</label><textarea id="m-other" data-meta="other">${esc(S.meta.other)}</textarea></div>${form("Whole-Atlas checks", WHOLE, "w:", "Whole Atlas")}</section>`;
+  <label class="f" for="m-other" style="margin-top:12px">Anything else</label><textarea id="m-other" data-meta="other">${esc(S.meta.other)}</textarea></div>${form("Whole-map checks", WHOLE, "w:", "Whole map")}</section>`;
 const report = () => {
-  const L = [`# Review of the Atlas of Machine Minds`, ``, `- Reviewer: ${S.meta.name || "(not given)"}`, `- Field: ${S.meta.role || "(not given)"}`, `- Scope: ${S.meta.scope || "(not given)"}`, `- Atlas version: ${D.version.label}`, `- Date: ${new Date().toISOString().slice(0, 10)}`];
+  const L = [`# Review of Arguing About Machine Minds`, ``, `- Reviewer: ${S.meta.name || "(not given)"}`, `- Field: ${S.meta.role || "(not given)"}`, `- Scope: ${S.meta.scope || "(not given)"}`, `- Version: ${D.version.label}`, `- Date: ${new Date().toISOString().slice(0, 10)}`];
   const c = count(ALL); L.push(`- Checks marked: ${c.o + c.f + c.q} of ${c.n} (${c.o} verified, ${c.f} need change, ${c.q} unsure)`);
   if (S.meta.verdict) L.push(`- Overall: ${S.meta.verdict}`);
   if (S.meta.top) L.push(``, `## Most important changes`, ``, S.meta.top);
@@ -340,7 +340,7 @@ P.report = () => { const c = count(ALL);
   <div class="row-actions" style="margin-bottom:14px"><button type="button" class="btn solid" id="copy">Copy report</button><button type="button" class="btn" id="dl-md">Download report (.md)</button><button type="button" class="btn" id="dl-json">Download backup (.json)</button>
    <label class="btn" for="imp" style="display:inline-flex;align-items:center">Load a backup<input type="file" id="imp" accept=".json,application/json" hidden></label><button type="button" class="btn" id="reset">Clear all answers</button></div>
   <div id="reset-confirm" hidden class="note-box"><p>Clear every answer in this browser? Download a backup first if you may want them.</p><button type="button" class="btn small" id="reset-yes">Yes, clear them</button> <button type="button" class="btn small" id="reset-no">Keep them</button></div>
-  <p class="mini">Send the report as a <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> (paste it in, or attach the .md file) or by email to the editor. Where downloads are blocked, use Copy.</p>
+  <p class="mini">Send the report as a <a href="https://github.com/djestrada/Arguing-About-Machine-Minds/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> (paste it in, or attach the .md file) or by email to the editor. Where downloads are blocked, use Copy.</p>
   ${flagged.length ? `<h3 style="margin:18px 0 6px">Flagged so far</h3><ul class="flag-list">${flagged.map(([k, v]) => { const w = LABEL[k] || [k, ""]; const id = k.startsWith("r:") ? k.split(":")[1] : null;
      return `<li><span class="tag ${v.s}">${v.s === "fix" ? "Needs change" : "Unsure"}</span>${id ? `<a href="#r${id.replace(".", "-")}">${esc(w[0])}</a>` : esc(w[0])}: ${esc(w[1])}${v.n ? ` <span class="mini">— ${esc(v.n)}</span>` : ""}</li>`; }).join("")}</ul>` : ""}
   <h3 style="margin:18px 0 6px">Preview</h3><pre class="md" id="md"></pre>`; };
@@ -370,7 +370,7 @@ const applyHide = () => { const cb = document.getElementById("hideDone"); if (!c
   document.querySelectorAll("[data-row]").forEach(u => { const id = u.dataset.row; const c = count(ROW.map(k => `r:${id}:${k[0]}`)); u.classList.toggle("hidden", !!S.hide && c.o + c.f + c.q === c.n); }); };
 const toast = t => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); };
 const dl = (name, text, type) => { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { toast("Download blocked here; use Copy"); } };
-const fname = ext => `atlas-review-${(S.meta.name || "reviewer").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+const fname = ext => `machine-minds-review-${(S.meta.name || "reviewer").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

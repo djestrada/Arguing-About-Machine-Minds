@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Atlas of Machine Minds</title>
+<title>Arguing About Machine Minds</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -353,9 +353,9 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
 
 <div class="wrap">
   <header>
-    <h1>Atlas of Machine Minds</h1>
+    <h1>Arguing About Machine Minds</h1>
     <p><span id="nargs">123</span> arguments for and against machine minds. The overview follows the questions the debate asks, in order. Each cluster shows its threads: what is contested, each move under the move it answers, and where the argument goes next.</p>
-    <p>A companion to the workbook <a href="https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx"><i>Arguments for and against thinking machines</i></a> (download, .xlsx); row IDs match. Sources, corrections and suggestions: <a href="https://github.com/djestrada/Thinking-Machines-Atlas">GitHub</a>.</p>
+    <p>A companion to the <a href="https://djestrada.github.io/Arguing-About-Machine-Minds/AI_arguments_table.xlsx">workbook</a> (download, .xlsx); row IDs match. Sources, corrections and suggestions: <a href="https://github.com/djestrada/Arguing-About-Machine-Minds">GitHub</a>.</p>
   </header>
   <nav class="views" id="views" aria-label="Views"></nav>
   <div class="search" role="search"><label for="find" class="sr">Search the arguments</label><input type="search" id="find" placeholder="Search a name, an idea or a question" autocomplete="off" aria-controls="found"><div id="found" class="found" hidden></div></div>
@@ -364,7 +364,7 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
     <main id="main"></main>
     <aside><div class="panel" id="panel" aria-live="polite"></div></aside>
   </div>
-  <footer>Stance is relative to each cluster’s question (in cluster 11, to the claim that AI poses serious risk). The overview is selective: some arguments appear under several questions, and a few appear only in their cluster. The Guide explains every mark and has a glossary.<p class="credit">Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic); reviewed by AI models (see AI on AI). The questions, the placement of arguments under them, and the threads are an interpretation, drafted by Claude and edited by Daniel Estrada.</p><p class="credit">Found an error? <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose">Report it on GitHub</a>, or review the Atlas in depth with the <a href="https://djestrada.github.io/Thinking-Machines-Atlas/review.html">review workbook</a>.</p></footer>
+  <footer>Stance is relative to each cluster’s question (in cluster 11, to the claim that AI poses serious risk). The overview is selective: some arguments appear under several questions, and a few appear only in their cluster. The Guide explains every mark and has a glossary.<p class="credit">Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic); reviewed by AI models (see AI on AI). The questions, the placement of arguments under them, and the threads are an interpretation, drafted by Claude and edited by Daniel Estrada.</p><p class="credit">Found an error? <a href="https://github.com/djestrada/Arguing-About-Machine-Minds/issues/new/choose">Report it on GitHub</a>, or review the map in depth with the <a href="https://djestrada.github.io/Arguing-About-Machine-Minds/review.html">review workbook</a>.</p></footer>
 </div>
 <div id="tip" hidden></div>
 
@@ -422,7 +422,7 @@ function drawOverview(main) {
   main.innerHTML = "";
   const plate = h("div", { className: "plate" }); main.appendChild(plate);
   plate.appendChild(h("div", { className: "plate-head" },
-    `<h2>The debate as a series of questions</h2><span class="sub">Read from top to bottom. Each lane is one answer to the question above it. Each chip is an argument, with its stance on its left edge; click it for the summary. Highlighting tools are below the map.</span>`));
+    `<h2>The debate as a series of questions</h2><span class="sub">Read from top to bottom. Each lane is one answer to the question above it. Each chip is an argument, with its stance on its left edge; click it for the summary. Highlighting tools are below the questions.</span>`));
   // lens
   const lens = h("details", { className: "lens lens-bottom", open: true });
   lens.innerHTML = `<summary>Highlight across the questions</summary>`;
@@ -877,9 +877,9 @@ function renderPanel() {
     P.innerHTML = `<div class="eyebrow">How to read the overview</div><h3>Five questions, in order</h3>
       <ul>${D.kernel.map(q => `<li><span class="id">${q.key}</span> ${esc(q.q)}</li>`).join("")}</ul>
       <p class="hint" style="margin-top:12px">Each question’s answers are laid out as lanes, with the arguments that give them. The italic notes between questions say how one answer leads to the next. Q2 is a ladder of proposed conditions, from thinner to thicker. The Guide explains how the rungs connect.</p>
-      <p class="hint">Use “Highlight across the questions”, below the map, to see where one cluster or one kind of move turns up.</p>`;
+      <p class="hint">Use “Highlight across the questions”, below the questions, to see where one cluster or one kind of move turns up.</p>`;
   } else if (state.view === "guide") {
-    P.innerHTML = `<div class="eyebrow">Guide</div><h3>Reading the Atlas</h3><p class="hint">Start with the overview to see the questions in order, then open a cluster to read its threads. Every argument links to its source.</p>`;
+    P.innerHTML = `<div class="eyebrow">Guide</div><h3>Reading the map</h3><p class="hint">Start with the overview to see the questions in order, then open a cluster to read its threads. Every argument links to its source.</p>`;
   } else if (state.view === "claude") {
     P.innerHTML = `<div class="eyebrow" style="color:var(--aion)">AI on AI</div><h3>How AI models weigh the arguments</h3>
       <p class="hint">Each model’s own view, and a comparison. Click any argument for its summary and sources. Ringed chips are what a model picked as strongest; faded, dashed chips what it picked as least convincing.</p>`;

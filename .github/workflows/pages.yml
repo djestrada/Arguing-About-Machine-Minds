@@ -1,4 +1,4 @@
-name: Build and publish the Atlas
+name: Build and publish the map
 
 on:
   push:

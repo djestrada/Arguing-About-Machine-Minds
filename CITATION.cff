@@ -1,19 +1,19 @@
 cff-version: 1.2.0
-message: "If you use the Atlas of Machine Minds, please cite it as below."
+message: "If you use Arguing About Machine Minds, please cite it as below."
 type: dataset
-title: "Atlas of Machine Minds: a map of the arguments for and against"
+title: "Arguing About Machine Minds: a map of the arguments for and against"
 abstract: >-
   A teaching map of the debate over whether machines can think, understand,
   feel, act or matter morally: arguments for and against, in 11 clusters,
   with sources, responses and the relations between them, published as an
-  interactive atlas and a workbook. Created and edited by Daniel Estrada (NJIT).
+  interactive site and a workbook. Created and edited by Daniel Estrada (NJIT).
   Drafted and built with Claude (Anthropic); reviewed by AI models.
 authors:
   - family-names: Estrada
     given-names: Daniel
     affiliation: New Jersey Institute of Technology
-repository-code: "https://github.com/djestrada/Thinking-Machines-Atlas"
-url: "https://djestrada.github.io/Thinking-Machines-Atlas/"
+repository-code: "https://github.com/djestrada/Arguing-About-Machine-Minds"
+url: "https://djestrada.github.io/Arguing-About-Machine-Minds/"
 license:
   - CC-BY-SA-4.0
   - MIT

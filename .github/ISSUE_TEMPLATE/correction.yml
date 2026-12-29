@@ -6,7 +6,7 @@ body:
     id: row
     attributes:
       label: Row ID
-      description: For example 3.06 (shown on each argument in the Atlas and the workbook)
+      description: For example 3.06 (shown on each argument in the map and the workbook)
     validations:
       required: true
   - type: textarea

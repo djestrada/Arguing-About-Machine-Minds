@@ -1,4 +1,4 @@
-"""Assemble the Atlas page from index_src.html and the cluster-map code in oldmap.js.
+"""Assemble the map page from index_src.html and the cluster-map code in oldmap.js.
 Writes _out/index_fragment.html (the page body, used for the single-file copy) and
 site/index.html (a complete document, with doctype and viewport, for GitHub Pages)."""
 s = open("build/index_src.html").read()

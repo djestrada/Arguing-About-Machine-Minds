@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        1. Download [the request file](https://djestrada.github.io/Thinking-Machines-Atlas/ai_on_ai_request.md) (right-click, Save link as).
+        1. Download [the request file](https://djestrada.github.io/Arguing-About-Machine-Minds/ai_on_ai_request.md) (right-click, Save link as).
         2. Open a new chat with the model, with memory off. Attach the file and write: "Please follow the instructions in this file."
         3. Paste its reply below, as it is. For a second and third answer, start another new chat each time.
   - type: input

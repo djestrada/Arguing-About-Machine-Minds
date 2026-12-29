@@ -46,13 +46,13 @@ ws = wb.create_sheet("README")
 ws.column_dimensions["A"].width = 130
 r = 1
 _RD = DATA["readme_new"] if "readme_new" in DATA else DATA["readme"]
-if os.environ.get("BLIND") == "1":   # review copy: no model's AI on AI entries, no link to the live Atlas
+if os.environ.get("BLIND") == "1":   # review copy: no model's AI on AI entries, no link to the live map
     _RD = [l for l in _RD if not (isinstance(l, list) and isinstance(l[1], str) and l[1].startswith("Notes on current AI"))]
     for l in _RD:
         if isinstance(l, list) and isinstance(l[1], str):
             if l[1].startswith("AI on AI:"):
                 l[1] = "AI on AI: in this review copy the tab holds only the empty template that each AI model fills in. No model’s entries are included."
-            l[1] = l[1].replace("Atlas of Machine Minds, the interactive companion: https://djestrada.github.io/Thinking-Machines-Atlas/. Source files, corrections and suggestions: https://github.com/djestrada/Thinking-Machines-Atlas.", "Atlas of Machine Minds, the interactive companion, supplied with this workbook.")
+            l[1] = l[1].replace("Arguing About Machine Minds, the interactive companion: https://djestrada.github.io/Arguing-About-Machine-Minds/. Source files, corrections and suggestions: https://github.com/djestrada/Arguing-About-Machine-Minds.", "Arguing About Machine Minds, the interactive companion, supplied with this workbook.")
 for line in _RD:
     kind, txt = (line if isinstance(line, list) else ["text", line])
     c = ws.cell(row=r, column=1, value=txt)
@@ -138,7 +138,7 @@ if DATA.get("show_drafts", True):
     table_tab("Families", DATA["families"], [30, 50, 62, 22, 56])
 
 
-# ------------------------------------------------------------------ threads (from the Atlas data)
+# ------------------------------------------------------------------ threads (from the map data)
 import os
 AJ = os.environ.get("ATLAS_JSON", "site/data.json")
 BLIND = os.environ.get("BLIND") == "1"

@@ -1,6 +1,6 @@
 # The workbook README, as [kind, text] items.
 - - title
-  - 'Arguments for and against thinking machines: a study map'
+  - 'Arguing About Machine Minds: the workbook'
 - - text
   - Working draft, 21 November 2026. Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic); reviewed by AI models (see the AI on AI tab). Daniel Estrada set the project’s aims, audience and standards, made the editorial decisions and checked the work; Claude did most of the drafting, research, verification and code.
 - - text
@@ -62,11 +62,11 @@
 - - text
   - 'Existing surveys: published overviews of the same ground, including Horn et al.’s 1998 argument maps of the “Can computers think?” debate (cited, not included).'
 - - text
-  - 'Kernel and Families: an interpretation of the debate’s structure, drafted by Claude. The Kernel names the five questions (Q0 to Q4) that the clusters answer; each Family groups arguments that make the same move in different clusters. Both match the Atlas overview.'
+  - 'Kernel and Families: an interpretation of the debate’s structure, drafted by Claude. The Kernel names the five questions (Q0 to Q4) that the clusters answer; each Family groups arguments that make the same move in different clusters. Both match the map’s overview.'
 - - text
-  - 'Threads: the Atlas threads as a table, one row per move. Each thread has a contested claim; every move answers the claim or an earlier move (the Answers column), and is indented under it. A row’s stance is relative to its cluster’s question, but its side in a thread is relative to that thread’s claim, so the two can differ: connectionism is For machine minds but denies that thinking is symbol manipulation.'
+  - 'Threads: the map’s threads as a table, one row per move. Each thread has a contested claim; every move answers the claim or an earlier move (the Answers column), and is indented under it. A row’s stance is relative to its cluster’s question, but its side in a thread is relative to that thread’s claim, so the two can differ: connectionism is For machine minds but denies that thinking is symbol manipulation.'
 - - text
-  - 'AI on AI: each AI model’s own assessment, in the same template: the arguments it finds strongest and least convincing, where it lands, and what follows. Models are listed alphabetically, and each entry says how it was collected. Each model is an interested party, and models agreeing does not make them right. Claude built the table and the Atlas, so its picks are the least independent.'
+  - 'AI on AI: each AI model’s own assessment, in the same template: the arguments it finds strongest and least convincing, where it lands, and what follows. Models are listed alphabetically, and each entry says how it was collected. Each model is an interested party, and models agreeing does not make them right. Claude built the table and the map, so its picks are the least independent.'
 - - text
   - 'Notes on current AI: Claude’s short, unsourced remarks on how individual rows bear on current AI systems.'
 - - text
@@ -74,9 +74,9 @@
 - - text
   - ''
 - - head
-  - The Atlas
+  - The interactive map
 - - text
-  - 'Atlas of Machine Minds, the interactive companion: https://djestrada.github.io/Thinking-Machines-Atlas/. Source files, corrections and suggestions: https://github.com/djestrada/Thinking-Machines-Atlas. The overview follows the five questions in order, with each argument placed under the answer it gives. Each cluster view shows its threads. The AI on AI page shows each model’s assessment and compares them. The Guide explains every mark and has a glossary.'
+  - 'Arguing About Machine Minds, the interactive companion: https://djestrada.github.io/Arguing-About-Machine-Minds/. Source files, corrections and suggestions: https://github.com/djestrada/Arguing-About-Machine-Minds. The overview follows the five questions in order, with each argument placed under the answer it gives. Each cluster view shows its threads. The AI on AI page shows each model’s assessment and compares them. The Guide explains every mark and has a glossary.'
 - - text
   - ''
 - - head
@@ -90,6 +90,6 @@
 - - text
   - This is a map of a large literature, not a complete bibliography, and the choice of clusters is itself an interpretation. Some traditions, such as phenomenology beyond Dreyfus and non-Western philosophy, are thinly covered.
 - - text
-  - The table and the Atlas have been reviewed by several AI models working independently, and their corrections are recorded in the Changelog. No review replaces reading the sources. If you find an error, note the row ID and the correction.
+  - The table and the map have been reviewed by several AI models working independently, and their corrections are recorded in the Changelog. No review replaces reading the sources. If you find an error, note the row ID and the correction.
 - - text
   - 'Scope: this maps the debate about machine minds, not AI ethics as a whole. Bias, surveillance, labor and environmental costs appear where they bear on how the question is framed and whose interests it serves (Q0 and cluster 10).'
