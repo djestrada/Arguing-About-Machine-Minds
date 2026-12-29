@@ -25,13 +25,18 @@ jobs:
           # to pages that work in a browser (Springer and Nature answer 503). A DOI that
           # does not exist still fails, because doi.org itself answers 404. What this check
           # cannot show is that an accepted link opens the right work: check that by hand.
-          # The University of Southampton archives have answered 401 to this check since late
-          # December 2026, though the pages are public. They are skipped here, so look at them
-          # by hand: docs/maintenance.md lists them.
+          # DOIs are looked up in doi.org's own registry, not at the publisher. In December 2026
+          # Springer Nature began showing robots an "Application Unavailable" page marked 404,
+          # which made every one of its DOIs look dead. The registry answers 404 only when a
+          # DOI does not exist.
+          # Skipped, because they turn robots away though the pages are public: two University
+          # of Southampton archives and link.springer.com. docs/maintenance.md lists those
+          # links, to look at by hand.
           args: >-
             --no-progress --max-concurrency 8 --timeout 30 --max-retries 4 --retry-wait-time 10
             --accept 200..=299,403,429,503
-            --exclude "^https://(eprints\.soton|web-archive\.southampton)\.ac\.uk/"
+            --exclude "^https://(eprints\.soton\.ac\.uk|web-archive\.southampton\.ac\.uk|link\.springer\.com)/"
+            --remap "^https://doi\.org/(10\..*)$ https://doi.org/api/handles/$1"
             "content/**/*.yaml" README.md CONTRIBUTING.md
           output: link-report.md
           fail: false

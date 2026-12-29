@@ -10,7 +10,7 @@
 
 ## When a links issue opens
 
-1. **404 or "not found":** the page is gone. Find the publisher's page or DOI first, then a free copy.
+1. **404 or "not found":** open the link first, because some publishers show robots a 404. If the page really is gone, find the publisher's page or DOI first, then a free copy.
 2. **401, 403, 429 or 503:** usually a site refusing robots. Open the link in a browser. If it works, leave it.
 3. **Timeout or connection refused:** run the check again from the Actions tab before changing anything.
 
@@ -18,11 +18,12 @@ Prefer the publisher's page or DOI, with a free copy beside it. Add a line to `c
 
 ## Look at by hand, twice a year
 
-The check cannot tell whether a page is the right work, and it skips these archives, which refuse it:
+DOIs are checked against the doi.org registry, so a pass means that the DOI exists, not that the page opens or is the right work. The check also skips these sites, which refuse it:
 
 - https://eprints.soton.ac.uk/253379/ (1.06, 1.13), https://eprints.soton.ac.uk/250382/ (2.13), https://eprints.soton.ac.uk/260424/ (2.04)
 - https://web-archive.southampton.ac.uk/cogprints.org/1622/1/harnad00.searle.html (2.01, 2.06)
 - https://web-archive.southampton.ac.uk/cogprints.org/356/1/lucas.html (3.01)
+- https://link.springer.com/978-1-4020-1094-1 (3.03)
 
 Also twice a year:
 
