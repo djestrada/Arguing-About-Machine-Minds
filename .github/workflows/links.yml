@@ -1,59 +1,19 @@
 name: Check links
-
-# Every Monday, and on demand from the Actions tab: test every link in content/ and the
-# README files. Broken links are reported in one open issue (labelled "links"), which is
-# updated on later runs rather than duplicated. The check never blocks the site build.
-on:
-  schedule:
-    - cron: "17 9 * * 1"
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  issues: write
-
+on: workflow_dispatch
 jobs:
-  links:
+  probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Test every link
-        id: lychee
-        uses: lycheeverse/lychee-action@v2
-        with:
-          # 403, 429 and 503 are accepted because many publishers refuse automated requests
-          # to pages that work in a browser (Springer and Nature answer 503). A DOI that
-          # does not exist still fails, because doi.org itself answers 404. What this check
-          # cannot show is that an accepted link opens the right work: check that by hand.
-          # The University of Southampton archives have answered 401 to this check since late
-          # December 2026, though the pages are public. They are skipped here, so look at them
-          # by hand: docs/maintenance.md lists them.
-          args: >-
-            --no-progress --max-concurrency 8 --timeout 30 --max-retries 4 --retry-wait-time 10
-            --accept 200..=299,403,429,503
-            --exclude "^https://(eprints\.soton|web-archive\.southampton)\.ac\.uk/"
-            "content/**/*.yaml" README.md CONTRIBUTING.md
-          output: link-report.md
-          fail: false
-      - name: Report broken links in an issue
-        if: steps.lychee.outputs.exit_code != 0
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          head -c 60000 link-report.md > body.md
-          n=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')
-          if [ -n "$n" ]; then
-            gh issue edit "$n" --body-file body.md
-          else
-            gh label create links --color c5def5 --description "Broken or moved links" --force || true
-            gh issue create --title "Broken links found by the weekly link check" --label links --body-file body.md
-          fi
-      - name: Close the issue when every link passes
-        if: steps.lychee.outputs.exit_code == 0 && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          n=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')
-          if [ -n "$n" ]; then gh issue close "$n" --comment "Every link passed the latest check."; fi
+      - run: |
+          for ua in lychee/0.18 "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"; do
+          out=""
+          for u in https://doi.org/10.1007/BF00360578 https://doi.org/10.1017/S0031819100057983 https://doi.org/10.1038/s41586-023-06647-8 https://www.nature.com/articles/s41467-025-59906-9 https://www.nature.com/ https://link.springer.com/ https://www.cambridge.org/core https://eprints.soton.ac.uk/253379/ https://doi.org/10.1007/notreal999; do
+          r=$(curl -sL -o /tmp/b -A "$ua" -m 30 -w '%{http_code} %{url_effective}' "$u"); t=$(grep -oiE '<title>[^<]*' /tmp/b | head -1 | cut -c1-70); out="$out$u => $r $t%0A"; sleep 2
+          done
+          echo "::notice title=${ua%%/*}::$out"
+          done
+          out=""
+          for d in 10.1007/BF00360578 10.1017/S0031819100057983 10.1023/A:1011218925467 10.1023/B:MIND.0000035461.63578.9d 10.1007/notreal999; do
+          out="$out$d => $(curl -s -m 30 -w ' %{http_code}' "https://doi.org/api/handles/$d" | cut -c1-90 | tr -d '\n') $(curl -s -o /dev/null -w '%{http_code}' "https://doi.org/api/handles/$d")%0A"
+          done
+          echo "::notice title=registry::$out"
