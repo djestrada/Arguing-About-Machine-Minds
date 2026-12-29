@@ -1,14 +1,14 @@
-# Atlas of Machine Minds
+# Arguing About Machine Minds
 
 A teaching map of the debate over whether machines can think, understand, feel, act or matter morally: 144 arguments for and against, in 11 clusters, with sources, responses and the relations between them.
 
-*Formerly the Thinking Machines Atlas; renamed in December 2026 to avoid confusion with Thinking Machines Lab, an AI company. The site address will change when the repository is renamed.*
+*Formerly the Atlas of Machine Minds and, before that, the Thinking Machines Atlas. The repository and site moved to their present addresses in December 2026; links to the old site address no longer work.*
 
-- **The Atlas** (interactive): https://djestrada.github.io/Thinking-Machines-Atlas/
-- **The workbook** (spreadsheet, same row IDs): [AI_arguments_table.xlsx](https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx)
-- **Single-file copy** of the Atlas, for offline use: [Atlas_of_Machine_Minds.html](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_of_Machine_Minds.html)
-- **Review workbook**, for checking the Atlas by hand: [review.html](https://djestrada.github.io/Thinking-Machines-Atlas/review.html)
-- **Text version**, for screen readers and AI models: [Atlas_as_text.md](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_as_text.md)
+- **The Atlas** (interactive): https://djestrada.github.io/Arguing-About-Machine-Minds/
+- **The workbook** (spreadsheet, same row IDs): [AI_arguments_table.xlsx](https://djestrada.github.io/Arguing-About-Machine-Minds/AI_arguments_table.xlsx)
+- **Single-file copy** of the Atlas, for offline use: [Arguing_About_Machine_Minds.html](https://djestrada.github.io/Arguing-About-Machine-Minds/Arguing_About_Machine_Minds.html)
+- **Review workbook**, for checking the Atlas by hand: [review.html](https://djestrada.github.io/Arguing-About-Machine-Minds/review.html)
+- **Text version**, for screen readers and AI models: [Atlas_as_text.md](https://djestrada.github.io/Arguing-About-Machine-Minds/Atlas_as_text.md)
 
 The Atlas's overview follows five questions in order: Q0 who asks, and why; Q1 is there a fact of the matter; Q2 what would it take, and can computation supply it; Q3 how could we tell; Q4 what follows. Each cluster is a set of threads: the claim in dispute, then every move indented under the move it answers, with links where an argument continues in another thread or cluster. An AI on AI page compares how several AI models judge the arguments.
 
@@ -33,7 +33,7 @@ Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anth
 
 ## Contributing
 
-Corrections, missing arguments and better sources are all welcome. The easiest way is to [open an issue](https://github.com/djestrada/Thinking-Machines-Atlas/issues). To edit directly, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Corrections, missing arguments and better sources are all welcome. The easiest way is to [open an issue](https://github.com/djestrada/Arguing-About-Machine-Minds/issues). To edit directly, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building it yourself
 

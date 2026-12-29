@@ -14,7 +14,7 @@ if not sha:
     try: sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     except Exception: sha = ""
 date = datetime.date.today().isoformat()
-version = dict(label=f"{date}" + (f" ({sha[:7]})" if sha else ""), sha=sha, date=date, site="https://djestrada.github.io/Thinking-Machines-Atlas/")
+version = dict(label=f"{date}" + (f" ({sha[:7]})" if sha else ""), sha=sha, date=date, site="https://djestrada.github.io/Arguing-About-Machine-Minds/")
 payload = dict(version=version, clusters=A["clusters"], rows=rows, rel=A["rel"], fam=A["fam"], spine=A["spine"], threads=A["threads"], tc=A["tc"], guide=A["guide"],
                models=[{k: m.get(k, "") for k in ("key", "name", "maker", "collected", "method")} for m in A["models"]])
 js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

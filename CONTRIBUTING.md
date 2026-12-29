@@ -4,11 +4,11 @@ Thanks for helping. The Atlas is meant for students meeting this literature for 
 
 ## The easy way: open an issue
 
-[Open an issue](https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose) and give the row ID (for example `3.06`). Say what is wrong and, if you can, give a source. An editor will make the change.
+[Open an issue](https://github.com/djestrada/Arguing-About-Machine-Minds/issues/new/choose) and give the row ID (for example `3.06`). Say what is wrong and, if you can, give a source. An editor will make the change.
 
 ## Reviewing the whole Atlas
 
-The [review workbook](https://djestrada.github.io/Thinking-Machines-Atlas/review.html) sets out every part of the Atlas as reading copy, with a checklist beside each: citations, links, summaries, stance labels, relations, the threads, the overview and the Guide. Answers stay in your browser; when you finish, copy or download the report and paste it into an issue.
+The [review workbook](https://djestrada.github.io/Arguing-About-Machine-Minds/review.html) sets out every part of the Atlas as reading copy, with a checklist beside each: citations, links, summaries, stance labels, relations, the threads, the overview and the Guide. Answers stay in your browser; when you finish, copy or download the report and paste it into an issue.
 
 ## Editing directly
 

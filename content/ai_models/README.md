@@ -1,6 +1,6 @@
 # AI on AI entries
 
-One JSON file per entry, shown on the Atlas's AI on AI page. Every model is given the same single file, [`ai_on_ai_request.md`](https://djestrada.github.io/Thinking-Machines-Atlas/ai_on_ai_request.md): the instructions (`AI_on_AI_prompt.md`), all the arguments, and the Atlas as text, with no model's entries in it. It is rebuilt with the site, so it is always current.
+One JSON file per entry, shown on the Atlas's AI on AI page. Every model is given the same single file, [`ai_on_ai_request.md`](https://djestrada.github.io/Arguing-About-Machine-Minds/ai_on_ai_request.md): the instructions (`AI_on_AI_prompt.md`), all the arguments, and the Atlas as text, with no model's entries in it. It is rebuilt with the site, so it is always current.
 
 ## Adding a model
 
