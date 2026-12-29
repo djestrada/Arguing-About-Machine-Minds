@@ -22,4 +22,4 @@ A map of the philosophical arguments about machine minds, for teaching. `content
 ## Where things are
 
 - `build/index_src.html`: the whole interface. `build/build_data.py`: checks, and `site/data.json`.
-- Addresses in the Atlas: `#overview`, `#c2`, `#c2-r2-01` (an argument), `#c2-mv-<thread>--<move>` (a move), `#claude` (AI on AI), `#guide`.
+- Addresses on the site: `#overview`, `#c2`, `#c2-r2-01` (an argument), `#c2-mv-<thread>--<move>` (a move), `#claude` (AI on AI), `#guide`.

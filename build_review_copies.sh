@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build review copies with no model's AI on AI entries (an empty template in their place),
-# for reading the Atlas without them. Output: _out/review/
+# for reading the map without them. Output: _out/review/
 set -e
 cd "$(dirname "$0")"
 ./build.sh >/dev/null

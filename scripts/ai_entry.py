@@ -79,7 +79,7 @@ def request_file(out):
             t.append(f"\n### {r['id']} {r['a']} [{r['s']}]\n\n{r['sum']}\n\nSource: {r['orig']}\n")
             for lab, v in (("Responses", r["resp"]), ("Further reading", r["fur"])):
                 if v: t.append(f"\n{lab}:\n" + "\n".join("- " + x for x in v) + "\n")
-    t.append("\n---\n\n# DOCUMENT 2. The Atlas as text\n\n" + open("_out/review/Atlas_diagram_as_text.md", encoding="utf-8").read().strip())
+    t.append("\n---\n\n# DOCUMENT 2. The map as text\n\n" + open("_out/review/Diagram_as_text.md", encoding="utf-8").read().strip())
     t.append("\n\n---\n\nEND OF FILE. Now follow the instructions at the top.\n")
     s = "".join(t); os.makedirs(os.path.dirname(out) or ".", exist_ok=True); open(out, "w", encoding="utf-8").write(s)
     print(f"{out}: {len(s)} characters, {len(D['rows'])} arguments")

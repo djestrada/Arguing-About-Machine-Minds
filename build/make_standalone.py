@@ -1,4 +1,4 @@
-"""Single self-contained copy of the Atlas: data inlined, with its own doctype and head."""
+"""Single self-contained copy of the map: data inlined, with its own doctype and head."""
 import json, os
 html = open("_out/index_fragment.html").read()
 data = open(os.environ.get("ATLAS_JSON", "site/data.json")).read().replace("</", "<\\/")

@@ -1,14 +1,14 @@
 # Contributing
 
-Thanks for helping. The Atlas is meant for students meeting this literature for the first time, so the most valuable contributions are corrections: a summary its author would reject, a stance label that misleads, a source that is wrong or missing.
+Thanks for helping. The map is meant for students meeting this literature for the first time, so the most valuable contributions are corrections: a summary its author would reject, a stance label that misleads, a source that is wrong or missing.
 
 ## The easy way: open an issue
 
 [Open an issue](https://github.com/djestrada/Arguing-About-Machine-Minds/issues/new/choose) and give the row ID (for example `3.06`). Say what is wrong and, if you can, give a source. An editor will make the change.
 
-## Reviewing the whole Atlas
+## Reviewing the whole map
 
-The [review workbook](https://djestrada.github.io/Arguing-About-Machine-Minds/review.html) sets out every part of the Atlas as reading copy, with a checklist beside each: citations, links, summaries, stance labels, relations, the threads, the overview and the Guide. Answers stay in your browser; when you finish, copy or download the report and paste it into an issue.
+The [review workbook](https://djestrada.github.io/Arguing-About-Machine-Minds/review.html) sets out every part of the map as reading copy, with a checklist beside each: citations, links, summaries, stance labels, relations, the threads, the overview and the Guide. Answers stay in your browser; when you finish, copy or download the report and paste it into an issue.
 
 ## Editing directly
 
@@ -46,7 +46,7 @@ Every argument is one file, `content/rows/<cluster>/<id>.yaml`. On GitHub you ca
 - **Guided routes** (`content/atlas/routes.yaml`): the short tours offered on the overview. Each step names a thread and a move, with a line saying why it comes next.
 - **The Guide** (`content/atlas/guide.yaml`), including "Reading the Q2 ladder", and the names on chips (`content/atlas/short_names.yaml`).
 
-These files carry the Atlas's interpretation of the debate, so changes to them deserve more discussion than a fix to one row: open an issue first unless the change is small. The build checks that every ID exists, that every move answers something, and that every row appears in a thread.
+These files carry the map's interpretation of the debate, so changes to them deserve more discussion than a fix to one row: open an issue first unless the change is small. The build checks that every ID exists, that every move answers something, and that every row appears in a thread.
 
 ## AI on AI entries
 

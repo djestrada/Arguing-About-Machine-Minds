@@ -27,7 +27,7 @@ for row in D["ai_on_ai"][1:]:
     AION.append(dict(k=k, q=row[1], strong_txt=row[2], weak_txt=row[3], land=row[4], follow=row[5], strong=s, weak=w))
 AION_INTRO = D["ai_on_ai_intro"][1]
 MODELS = [] if os.path.exists("content/ai_models/claude.json") else [dict(key="claude", name="Claude", maker="Anthropic", collected="19 November 2026", collected_by="Daniel Estrada",
-               method="Written by Claude while building the Atlas, with the whole table in view. Claude made the map, so its picks also shaped how the arguments are presented.",
+               method="Written by Claude while building the map, with the whole table in view. Claude made the map, so its picks also shaped how the arguments are presented.",
                intro=AION_INTRO, rows=AION)]
 for p in sorted(glob.glob("content/ai_models/*.json")):
     m = json.load(open(p))
@@ -51,7 +51,7 @@ BLIND = os.environ.get("BLIND") == "1"
 if BLIND:   # review copy: no model's entries, an empty template in their place
     CL = {c["key"]: c["name"] for c in D["clusters"]}
     MODELS = [dict(key="template", name="[Model name]", maker="—", collected="—", collected_by="",
-                   method="This copy of the Atlas has no AI model’s entries. The rows below are the empty template each model fills in.",
+                   method="This copy of the map has no AI model’s entries. The rows below are the empty template each model fills in.",
                    intro="[A short note, in the first person: who you are, and how far your judgments may reflect your training and your maker.]",
                    rows=[dict(k=k, q="[The question this cluster asks, for systems like you]", strong=[], weak=[],
                               strong_note="[The arguments you find strongest, by ID]", weak_note="[The arguments you find least convincing, by ID]",

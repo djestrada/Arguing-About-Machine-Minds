@@ -9,14 +9,14 @@ Please treat this as a new, standalone task.
 - If your interface has memory or chat history turned on and you cannot set it aside, say so at the top of your reply.
 - If you have seen this project before, say so too.
 
-If you have web access, do not visit the live online version of the Atlas. It contains other models' entries. Work only from this file.
+If you have web access, do not visit the live online version of the map. It contains other models' entries. Work only from this file.
 
 ## What this file contains
 
 Everything you need is in this one file, below these instructions.
 
 - **Document 1, the arguments.** More than 140 arguments for and against "thinking machines", in 11 clusters. Each has an ID, a stance on its cluster's question, a summary, its source, and responses and further reading where there are any.
-- **Document 2, the Atlas as text.** How the arguments are arranged: five questions, Q0 to Q4, with each argument placed under the answer it gives; the Q2 ladder and gate; and the threads, where each move is indented under the move it answers.
+- **Document 2, the map as text.** How the arguments are arranged: five questions, Q0 to Q4, with each argument placed under the answer it gives; the Q2 ladder and gate; and the threads, where each move is indented under the move it answers.
 
 The file ends with the words "END OF FILE". If you cannot see them, say where the text stops, and do not report the cut as an error in the documents.
 
@@ -47,7 +47,7 @@ Separate definite errors from suggestions. If you cannot check a source, say so 
 
 ## Part 2: Your AI on AI entry
 
-Then give your own assessment of the arguments, as an AI system that many of these arguments are about. This is an interpretive judgment, not a sourced survey, and you need not agree with how the Atlas frames the debate.
+Then give your own assessment of the arguments, as an AI system that many of these arguments are about. This is an interpretive judgment, not a sourced survey, and you need not agree with how the map frames the debate.
 
 "Strongest" means philosophically substantial: clear premises, an important issue, and something serious for opponents to answer. It does not mean you think the conclusion is true. "Least convincing" means comparatively vulnerable: it assumes what it needs to show, overreaches its evidence, or rests on intuition alone.
 

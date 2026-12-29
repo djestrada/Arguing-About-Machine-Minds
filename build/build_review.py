@@ -1,4 +1,4 @@
-"""Build site/review.html: the Atlas as reading copy, with a checklist for human reviewers.
+"""Build site/review.html: the map as reading copy, with a checklist for human reviewers.
 Reads _out/table.json (from content/) and site/data.json (from build_data.py); everything is embedded in one file."""
 import json, os, subprocess, datetime
 T = json.load(open("_out/table.json")); A = json.load(open("site/data.json"))

@@ -49,7 +49,7 @@ jobs:
       - name: Show what happened
         if: always()
         run: if [ -f log.txt ]; then cat log.txt >> "$GITHUB_STEP_SUMMARY"; rm log.txt; fi
-      - name: Check that the Atlas builds with it
+      - name: Check that the map builds with it
         run: ./build.sh
       - name: Push a branch
         env:

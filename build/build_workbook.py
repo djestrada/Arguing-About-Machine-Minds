@@ -46,7 +46,7 @@ ws = wb.create_sheet("README")
 ws.column_dimensions["A"].width = 130
 r = 1
 _RD = DATA["readme_new"] if "readme_new" in DATA else DATA["readme"]
-if os.environ.get("BLIND") == "1":   # review copy: no model's AI on AI entries, no link to the live Atlas
+if os.environ.get("BLIND") == "1":   # review copy: no model's AI on AI entries, no link to the live map
     _RD = [l for l in _RD if not (isinstance(l, list) and isinstance(l[1], str) and l[1].startswith("Notes on current AI"))]
     for l in _RD:
         if isinstance(l, list) and isinstance(l[1], str):
@@ -138,7 +138,7 @@ if DATA.get("show_drafts", True):
     table_tab("Families", DATA["families"], [30, 50, 62, 22, 56])
 
 
-# ------------------------------------------------------------------ threads (from the Atlas data)
+# ------------------------------------------------------------------ threads (from the map data)
 import os
 AJ = os.environ.get("ATLAS_JSON", "site/data.json")
 BLIND = os.environ.get("BLIND") == "1"

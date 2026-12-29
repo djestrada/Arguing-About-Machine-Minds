@@ -1,6 +1,6 @@
 # Threads
 
-The cluster pages of the Atlas are made of **threads**. A thread starts from a contested claim and shows every move in the debate indented under the move it answers, like replies in a discussion. Each thread is one file in `content/threads/`.
+The cluster pages of the map are made of **threads**. A thread starts from a contested claim and shows every move in the debate indented under the move it answers, like replies in a discussion. Each thread is one file in `content/threads/`.
 
 The rows (`content/rows/`) stay the scholarly records: summary, sources, responses, verification. A move points at a row rather than copying it, so the same argument can appear in several threads with one record behind it.
 
@@ -37,7 +37,7 @@ next:                                  # where the argument goes next (shown und
 | --- | --- | --- |
 | `id` | yes | A short name, unique in the thread: lower-case letters, digits and single hyphens. Permanent once published, because links use it. |
 | `answers` | yes | The `id` of the move it replies to, or `claim`. |
-| `side` | yes | `for`, `against` or `reframe`, relative to the **thread's claim** (not the cluster's question). The Atlas works out whether a move is a reply or a development of the same side from its parent. |
+| `side` | yes | `for`, `against` or `reframe`, relative to the **thread's claim** (not the cluster's question). The map works out whether a move is a reply or a development of the same side from its parent. |
 | `type` | yes | A short label for the kind of move: Counterexample, Rejoinder, Redescription, Evidence… |
 | `row` or `label` | one of them | `row`: the argument's row ID. `label`: a name, for a move with no row of its own (for example "Searle’s rejoinder"); give it a source. |
 | `gist` | recommended | One or two sentences: what the move says at this point in the thread. |
@@ -62,7 +62,7 @@ Use `row` when the source already has a row, so its summary and verification are
 
 ## Links between threads
 
-- **Same argument, several threads.** Use the same `row` in each. The Atlas lists the others under "Also appears in", in both places, automatically.
+- **Same argument, several threads.** Use the same `row` in each. The map lists the others under "Also appears in", in both places, automatically.
 - **A branch continues elsewhere.** Add `next` to the move, pointing at a row or at `thread` + `move`. A row link opens the first thread where that row is a move, preferring the row's own cluster.
 - **One thread in several clusters.** List them under `clusters`. The thread is edited in one place and shown in each.
 - Links never copy one thread into another, so threads cannot loop into each other and each branch is edited in one place.
